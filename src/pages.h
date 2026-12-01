@@ -54,6 +54,14 @@ class WelcomePage : public Page
 {
 public:
     WelcomePage();
+
+    double contentHeight() const override;
+
+protected:
+    void layoutContent() override;
+
+private:
+    cutefish::ui::View* m_editionBadge = nullptr;
 };
 
 // The disks to install on, one chosen: side by side as tiles, or as a list

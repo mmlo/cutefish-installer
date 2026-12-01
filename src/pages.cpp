@@ -189,12 +189,60 @@ void LanguagePage::layoutContent()
     }
 }
 
+class EditionPill : public View
+{
+public:
+    explicit EditionPill(std::string text)
+    {
+        m_label = addLabel(this, std::move(text), 13, 500);
+        m_label->setColor(Color::rgb(0x1793D1));
+    }
+
+    double preferredWidth() const { return std::ceil(m_label->sizeHint().width) + 28; }
+    static constexpr double kHeight = 28;
+
+protected:
+    void layout() override
+    {
+        const RectF r = localRect();
+        const SizeF sz = m_label->sizeHint();
+        m_label->setGeometry({rounding::centeredStart(r.width, sz.width),
+                              rounding::centeredStart(r.height, sz.height), sz.width, sz.height});
+    }
+
+    void paint(Painter& painter) override
+    {
+        const Color archBlue = Color::rgb(0x1793D1);
+        const double alpha = Theme::current().darkMode ? 0.22 : 0.11;
+        painter.fillRoundedRect(localRect(), kHeight / 2.0, archBlue.withAlpha(alpha));
+    }
+
+private:
+    Label* m_label = nullptr;
+};
+
 WelcomePage::WelcomePage()
     : Page(Kind::Hero)
 {
     setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
     setTitle(tr("Welcome to Cutefish"));
     setSubtitle(tr("Try Cutefish without changing your computer, or install it now."));
+    m_editionBadge = content()->addChild<EditionPill>(std::string("▲  ") + tr("Arch Linux Edition"));
+}
+
+double WelcomePage::contentHeight() const
+{
+    return EditionPill::kHeight;
+}
+
+void WelcomePage::layoutContent()
+{
+    if (!m_editionBadge)
+        return;
+    auto* pill = static_cast<EditionPill*>(m_editionBadge);
+    const RectF bounds = content()->localRect();
+    const double w = std::min(bounds.width, pill->preferredWidth());
+    pill->setGeometry({rounding::centeredStart(bounds.width, w), 0, w, EditionPill::kHeight});
 }
 
 // A disk as a plate to choose: its icon over its name and its size.

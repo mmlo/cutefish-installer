@@ -460,3 +460,7 @@ msgstr "Instale o Cutefish neste computador"
 #: data/cutefish-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Instalador;Instalar;Instalação;Configuração;Disco;Installer;Install;"
+
+#: src/pages.cpp
+msgid "Arch Linux Edition"
+msgstr "Versão Arch Linux"
