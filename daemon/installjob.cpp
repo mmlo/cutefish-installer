@@ -429,6 +429,7 @@ bool InstallJob::removeLivePackages()
              "/usr/share/applications/cutefish-installer.desktop",
              "/etc/systemd/system/multi-user.target.wants/cutefish-live-setup.service",
              "/usr/lib/systemd/system/cutefish-live-setup.service",
+             "/usr/lib/sysusers.d/cutefish-live.conf",
              "/usr/local/bin/cutefish-live-setup",
              "/etc/polkit-1/rules.d/49-cutefish-installer.rules",
              "/var/lib/cutefish-live-setup-done",
@@ -453,13 +454,15 @@ bool InstallJob::installBootloader()
                                fs::copy_options::overwrite_existing, error))
                 return fail("Cannot copy kernel image: " + error.message());
         }
-        // Ensure standard Arch mkinitcpio.conf (with plymouth, without archiso live hook)
-        // and linux.preset exist before generating the installed initramfs.
+        // Ensure /etc/vconsole.conf exists (required by sd-vconsole hook) and standard Arch
+        // mkinitcpio.conf (with plymouth, without archiso live hook or chroot-unsafe autodetect)
+        if (!fs::exists(inTarget("/etc/vconsole.conf")))
+            writeFile(inTarget("/etc/vconsole.conf"), "KEYMAP=us\n");
         writeFile(inTarget("/etc/mkinitcpio.conf"),
                   "MODULES=()\n"
                   "BINARIES=()\n"
                   "FILES=()\n"
-                  "HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole plymouth block filesystems fsck)\n");
+                  "HOOKS=(base systemd microcode modconf kms keyboard sd-vconsole plymouth block filesystems fsck)\n");
         fs::create_directories(inTarget("/etc/mkinitcpio.d"), error);
         writeFile(inTarget("/etc/mkinitcpio.d/linux.preset"),
                   "ALL_kver=\"/boot/vmlinuz-linux\"\n"

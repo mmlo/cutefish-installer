@@ -1,6 +1,7 @@
 [Unit]
 Description=Cutefish installer
-ConditionPathExists=/run/live/medium
+ConditionPathExists=|/run/archiso/bootmnt
+ConditionPathExists=|/run/live/medium
 
 [Service]
 Type=dbus
