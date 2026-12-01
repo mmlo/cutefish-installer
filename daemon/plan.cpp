@@ -131,7 +131,8 @@ std::vector<std::string> existingGroups(std::string_view groupFile, const std::v
 
 const std::vector<std::string>& userGroups()
 {
-    static const std::vector<std::string> groups {"sudo", "adm", "audio", "video", "plugdev", "netdev",
+    static const std::vector<std::string> groups {"wheel", "sudo", "adm", "audio", "video", "input",
+                                                  "storage", "network", "lp", "optical", "plugdev", "netdev",
                                                   "bluetooth", "lpadmin", "scanner", "cdrom", "dip"};
     return groups;
 }

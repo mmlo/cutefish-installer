@@ -22,9 +22,9 @@ class InstallJob
 public:
     struct Paths
     {
-        std::string squashfs = "/run/live/medium/live/filesystem.squashfs";
-        // Where the medium's package pool is.
-        std::string medium = "/run/live/medium";
+        std::string squashfs = "/run/archiso/bootmnt/arch/x86_64/airootfs.sfs";
+        // Where the medium is mounted.
+        std::string medium = "/run/archiso/bootmnt";
         std::string target = "/run/cutefish-installer/target";
         std::string log = "/var/log/cutefish-installer.log";
         // Off, the firmware's boot entries stay as they are; only the
